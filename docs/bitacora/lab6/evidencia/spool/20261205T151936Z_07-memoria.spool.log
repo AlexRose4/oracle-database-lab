@@ -1,0 +1,73 @@
+== EVIDENCIA alumno=E013 hora=2026-12-05T15:19:36Z origen=07-memoria
+== EVIDENCIA contenedor=3d096d1b67f6 dbid=1510161217 arranque=2026-12-05T14:07:37 scn=4507932
+Formato SQL borrado
+== 1. La SGA por componentes (V$SGAINFO) ==
+
+NAME                                       MB RES
+---------------------------------- ---------- ---
+Maximum SGA Size                         1529 No 
+Buffer Cache Size                         880 Yes
+Shared Pool Size                          608 Yes
+Startup overhead in Shared Pool           223 No 
+Shared IO Pool Size                        80 Yes
+Free SGA Memory Available                  16    
+Large Pool Size                            16 Yes
+Granule Size                               16 No 
+Fixed SGA Size                              5 No 
+Redo Buffers                                4 No 
+Data Transfer Cache Size                    0 Yes
+Java Pool Size                              0 Yes
+Vector Memory Area Size                     0 No 
+In-Memory Area Size                         0 No 
+Streams Pool Size                           0 Yes
+== 2. Componentes dinámicos: entre qué tamaños se han movido desde el arranque (ASMM) ==
+
+COMPONENT               ACTUAL_MB     MIN_MB     MAX_MB  FIJADO_MB LAST_OPER_TYP
+---------------------- ---------- ---------- ---------- ---------- -------------
+DEFAULT buffer cache          800        800        816          0 SHRINK       
+shared pool                   608        592        608          0 GROW         
+Shared IO Pool                 80         80         80         80 STATIC       
+large pool                     16         16         16          0 STATIC       
+
+MOVIMIENTOS_GROW_SHRINK
+-----------------------
+                      2
+== 3. La PGA de la instancia (V$PGASTAT) ==
+
+NAME                                    VALOR UNIDAD      
+---------------------------------- ---------- ------------
+aggregate PGA target parameter            512 MB          
+aggregate PGA auto target                 182 MB          
+total PGA inuse                           313 MB          
+total PGA allocated                       367 MB          
+maximum PGA allocated                     493 MB          
+over allocation count                       0             
+cache hit percentage                      100 percent     
+== 4. Qué procesos consumen más PGA ahora ==
+
+PNAME  SPID                         PGA_MB
+------ ------------------------ ----------
+ARC0   2560                           12,8
+ARC1   2562                           12,7
+ARC2   2564                           12,4
+ARC3   2566                           12,4
+M001   2829                             12
+== 5. Antes de cambiar la memoria, pregunta a los advisors (factor 1 = tamaño actual) ==
+
+    SGA_MB     FACTOR ESTD_DB_TIME_FACTOR ESTD_PHYSICAL_READS
+---------- ---------- ------------------- -------------------
+       768 ,5                      1,0357               54987
+      1152 ,75                          1               36636
+      1536          1                   1               36636
+      1920       1,25                   1               36636
+      2304        1,5                   1               36636
+      2688       1,75                   1               36636
+      3072          2                   1               36636
+
+    PGA_MB     FACTOR    HIT_PCT  OVERALLOC
+---------- ---------- ---------- ----------
+       128 ,25                99          5
+       256 ,5                 99          5
+       384 ,75               100          0
+       512          1        100          0
+      1024          2        100          0
