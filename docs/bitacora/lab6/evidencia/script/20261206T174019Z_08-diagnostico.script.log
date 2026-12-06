@@ -1,0 +1,46 @@
+== EVIDENCIA alumno=E013 hora=2026-12-06T17:40:19Z origen=08-diagnostico
+== EVIDENCIA contenedor=3d096d1b67f6 dbid=1510161217 arranque=2026-12-06T11:51:48 scn=4608729
+== 1. ¿Quién espera, en qué y por culpa de quién? ==
+
+  SID SERIAL# USERNAME      MODULE      ACTION         EVENT                          WAIT_CLASS    SEG  BLOQ
+----- ------- ------------- ----------- -------------- ------------------------------ ----------- ----- -----
+   61   21194 APP_ACADEMIA  APP_ACADEMI INC601         PL/SQL lock timer              Idle           48      
+                            A                                                                                
+
+  226   38428 ANA_GARCIA    SECRETARIA  INC601         enq: TX - row lock contention  Application    25    61
+== 2. ¿Por qué fila exacta? ==
+
+  SID OBJECT_NAME         ARCHIVO     BLOQUE       FILA
+----- ---------------- ---------- ---------- ----------
+  226 ACA_ESTUDIANTES        1024        780          5
+== 3. Los bloqueos: quién TIENE el TX (lmode 6, block 1) y quién lo PIDE (request 6) ==
+
+  SID TY        ID1        ID2      LMODE    REQUEST      BLOCK
+----- -- ---------- ---------- ---------- ---------- ----------
+   61 TM      73079          0          3          0          0
+   61 TX     524314        952          6          0          1
+  226 TM      73079          0          3          0          0
+  226 TX     524314        952          0          6          0
+== 4. ¿Cuánto trabajo se desharía si se termina al bloqueador? ==
+
+  SID MODULE       USED_UBLK  USED_UREC START_TIME          
+----- ----------- ---------- ---------- --------------------
+   61 APP_ACADEMI          1          1 12/06/26 17:39:33   
+      A                                                     
+
+== 5. ASH lo guardó segundo a segundo (aunque el bloqueo ya no exista, esto queda) ==
+
+T          SID EVENT                           BLOQ
+-------- ----- ------------------------------ -----
+17:40:23   226 enq: TX - row lock contention     61
+17:40:22   226 enq: TX - row lock contention     61
+17:40:21   226 enq: TX - row lock contention     61
+17:40:20   226 enq: TX - row lock contention     61
+17:40:19   226 enq: TX - row lock contention     61
+== 6. Servicios: ¿están arrancados todos los que existen? (NO = existe, pero el listener no lo anuncia) ==
+
+    CON_ID NAME             ARRANCADO
+---------- ---------------- ---------
+         3 academia_app     SI       
+         3 FREEPDB1         SI       
+== 7. Cuentas que no son de Oracle y no están OPEN (LOCKED = a mano; LOCKED(TIMED) = intentos fallidos) ==
