@@ -1,0 +1,147 @@
+He leído la política de uso de IA de la asignatura.
+
+# Declaración de uso de IA · Lab 7 · E013
+
+## Entrada 1
+
+- **Herramienta:** ChatGPT.
+- **Prompt (literal, copiado tal cual):**
+
+```text
+vamos a empezar. Si en elagun momento tengo que poner un numero, me lo dices, ya que lo tengo (auqneue puedes saber cual es en el anterior char) creo que era el 13 pero habia que pone algo delante. Dime como empezamos, que voy poniendo en el word, con enunciados , capturs y demas
+```
+
+- **Código recibido:**
+
+```bash
+docker ps -a --format 'table {{.Names}}\t{{.Status}}'
+cd ~/oracle-database-lab
+git status
+git tag -l lab6-final
+grep ESTUDIANTE config/.env
+df -h ~
+```
+
+- **Dónde lo usé:** Parte A. Requisitos previos.
+- **Propósito:** Comprobar el estado inicial del entorno.
+- **Qué hace:** Comprueba el estado del contenedor Oracle, la rama actual del repositorio, la existencia de la etiqueta lab6-final, el código de alumno y el espacio disponible en disco.
+- **Evidencia de ejecución:** Captura de Terminal de la comprobación de los requisitos previos.
+
+## Entrada 2
+
+- **Herramienta:** ChatGPT.
+- **Prompt (literal, copiado tal cual):**
+
+```text
+la ruta del zip es esta: /Users/alexrose/Desktop/UCAM/Ingeniería Informática/Cuarto Curso/Admon BBDD/Tareas/Práctica 8/P2_Lab7_v1.0_Estudiante.zip
+```
+
+- **Código recibido:**
+
+```bash
+cd ~
+unzip -o "/Users/alexrose/Desktop/UCAM/Ingeniería Informática/Cuarto Curso/Admon BBDD/Tareas/Práctica 8/P2_Lab7_v1.0_Estudiante.zip" -d ~/lab7-entrega
+cd ~/oracle-database-lab
+git switch main
+git pull
+cp -r ~/lab7-entrega/repo-kit/. .
+ls scripts/t6 scripts/lab7
+```
+
+- **Dónde lo usé:** Parte A.1.
+- **Propósito:** Adaptar las rutas del guion del profesor a macOS.
+- **Qué hace:** Descomprime el archivo ZIP, actualiza la rama main e incorpora los archivos del kit al repositorio, comprobando posteriormente su contenido.
+- **Evidencia de ejecución:** Captura de Terminal de la incorporación del kit.
+
+## Entrada 3
+
+- **Herramienta:** ChatGPT.
+- **Prompt (literal, copiado tal cual):**
+
+```text
+antes de seguir, quiero que todo me lo vayas indicando tu, lo que poner el terminaql, lo que poner en word con las captura, solo quiero ir copiando y pegando, ya que no tengo tiempo; usa siempre un lenguaje similar al mio
+```
+
+- **Código recibido:** No aplica a la asistencia de redacción.
+- **Dónde lo usé:** Documentación complementaria del laboratorio.
+- **Propósito:** Organización de los apartados, selección de capturas y propuestas de redacción.
+- **Qué hace:** Proporciona instrucciones, explicaciones técnicas y borradores de texto basados en los resultados obtenidos durante la ejecución de los comandos.
+- **Evidencia de ejecución:** No aplica.
+
+## Entrada 4
+
+- **Herramienta:** ChatGPT.
+- **Prompt (literal, copiado tal cual):**
+
+```text
+seguimos, vamos vamos
+```
+
+- **Código recibido:**
+
+```bash
+grep ESTUDIANTE config/.env
+ESTUDIANTE=$(grep -o 'E[0-9]\{3\}' config/.env)
+echo "$ESTUDIANTE"
+bash scripts/ops/alumno.sh
+```
+
+- **Dónde lo usé:** Parte A.4.
+- **Propósito:** Comprobar el código de alumno y la configuración de las evidencias.
+- **Qué hace:** Comprueba el código E013 almacenado en el archivo de configuración y ejecuta el script alumno.sh, encargado de configurar SQLcl, SQL*Plus y las cabeceras de las evidencias.
+- **Evidencia de ejecución:** docs/bitacora/lab7/evidencia/casos/20261209T164704Z_00_preparar.txt
+
+## Entrada 5
+
+- **Herramienta:** ChatGPT.
+- **Prompt (literal, copiado tal cual):**
+
+```text
+dame lo stexto es castellano
+```
+
+- **Código recibido:** No aplica.
+- **Dónde lo usé:** Parte A.6. Issue #13.
+- **Propósito:** Traducir al castellano el modelo de Issue facilitado por el profesor.
+- **Qué hace:** Traduce la descripción y los criterios de aceptación del guion del laboratorio.
+- **Evidencia de ejecución:** No aplica.
+
+## Entrada 6
+
+- **Herramienta:** ChatGPT.
+- **Prompt (literal, copiado tal cual):**
+
+```text
+sobre la captura 12, me sale todo esto:
+```
+
+- **Código recibido:**
+
+```bash
+git branch --show-current
+git status --short --untracked-files=normal
+ls docs/bitacora/lab7*.md
+git diff --stat
+```
+
+- **Dónde lo usé:** Parte A.6.
+- **Propósito:** Revisar el estado del repositorio después de crear la rama.
+- **Qué hace:** Muestra la rama actual, los archivos nuevos y modificados, las plantillas del laboratorio y un resumen de los cambios.
+- **Evidencia de ejecución:** Captura de Terminal de la rama perf/13-optimizacion.
+
+## Adaptaciones adicionales a macOS
+
+Durante la preparación del laboratorio se ha utilizado ChatGPT para adaptar la sintaxis de sed al sistema operativo macOS.
+
+```bash
+sed -i '' "s/E0NN/$ESTUDIANTE/g" docs/bitacora/lab7-ia.md
+sed -i '' "s/E0NN/E013/g" docs/bitacora/lab7-respuestas.md
+```
+
+Estos comandos sustituyen el código de alumno de las plantillas por el código E013.
+
+## Consideraciones sobre el uso de IA
+
+ChatGPT se ha utilizado como apoyo técnico, para adaptar comandos, interpretar resultados, organizar la documentación y proponer textos.
+
+Las ejecuciones en Terminal, la obtención de evidencias, la creación del Issue y las operaciones realizadas hasta este momento en GitHub se han efectuado personalmente desde mi entorno de trabajo.
