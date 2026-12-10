@@ -10,9 +10,32 @@ CÓMO SE RELLENA
 -->
 
 ## Parte B · C01 · Más sesiones no es más rendimiento
+
 1. ¿Cuántas llamadas por segundo y qué p95 tuviste con 1, 2 y 8 sesiones? ¿Qué número de sesiones recomiendas y por qué?
+
+Con 1 sesión se obtienen 7,2 llamadas/s y un p95 de 152 ms. Con 2 sesiones se obtienen 14 llamadas/s y un p95 de 165 ms, mientras que con 8 sesiones se obtienen 13,7 llamadas/s y un p95 de 1.040,7 ms.
+La configuración recomendada es de 2 sesiones, ya que proporciona un mayor rendimiento y reduce considerablemente el tiempo de respuesta respecto a 8 sesiones.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/casos/20261210T095249Z_C01_entender.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T095518Z_C01_validar.txt
+
 2. ¿Qué evento domina con 8 sesiones y qué significa en Oracle Free?
+
+El evento que predomina es resmgr:cpu quantum, con 243 muestras en espera, correspondientes al 75,9 %. Oracle Free dispone de 2 CPU y se obtiene un AAS de 7,9, lo que provoca que las sesiones tengan que esperar su turno para utilizar la CPU.
+
+Evidencia:
+- docs/bitacora/lab7/evidencia/casos/20261210T095327Z_C01_diagnosticar.txt
+
 3. Comprueba la ley de Little (N = X · R) con tus tres medidas.
+
+Con 1 sesión: N = 7,2 x 0,1362 = 0,98.
+Con 2 sesiones: N = 14 x 0,1413 = 1,98.
+Con 8 sesiones: N = 13,7 x 0,5754 = 7,88.
+Los resultados obtenidos se aproximan al número de sesiones utilizadas en cada prueba, comprobando así la ley de Little.
+
+Evidencia:
+- docs/bitacora/lab7/evidencia/casos/20261210T095548Z_C01_observar.txt
 
 ## Parte C · C03 · Literales y análisis completos
 1. Análisis completos y tiempo con literales, con variables de enlace y con CURSOR_SHARING = FORCE (tus cifras).

@@ -1,0 +1,20 @@
+== EVIDENCIA alumno=E013 hora=2026-12-10T09:50:18Z origen=t6/salud
+== EVIDENCIA contenedor=3d096d1b67f6 dbid=1510161217 arranque=2026-12-10T09:49:25 scn=4683421
+== 1 · Carga frente a capacidad: AAS por minuto (V$CON_SYSMETRIC_HISTORY) y CPU_COUNT ==
+== 2 · En qué se va el tiempo (ASH, muestras de 1 s de sesiones activas de esta PDB) ==
+
+WAIT_CLASS     EVENTO                                     MUESTRAS    PCT
+-------------- ---------------------------------------- ---------- ------
+CPU            ON CPU                                            3   75.0
+Other          enq: PR - contention                              1   25.0
+== 3 · Quién lo consume: SQL_ID y módulo con más muestras ==
+
+SQL_ID        MODULE           ACTION           MUESTRAS    PCT TEXTO
+------------- ---------------- -------------- ---------- ------ --------------------------------------------
+1h50ks4ncswfn sqlplus@3d096d1b                         1   50.0
+              67f6 (TNS V1-V3)
+
+1wvn5y5175ssb DBMS_SCHEDULER   CLEANUP_TOBE_D          1   50.0 select /*PDBTASK DIX:get_tobe_dropped*/
+                               ROPPED_IDX
+
+-- Siguiente paso: con el SQL_ID de arriba, «t6 plan SQL_ID» (playbook PB-2). Con esperas de una sola clase, PB-1 rama 2.

@@ -145,3 +145,15 @@ Estos comandos sustituyen el código de alumno de las plantillas por el código 
 ChatGPT se ha utilizado como apoyo técnico, para adaptar comandos, interpretar resultados, organizar la documentación y proponer textos.
 
 Las ejecuciones en Terminal, la obtención de evidencias, la creación del Issue y las operaciones realizadas hasta este momento en GitHub se han efectuado personalmente desde mi entorno de trabajo.
+
+## Parte B · C01 · Asistencia recibida
+
+- Herramienta: ChatGPT.
+- Prompt literal: "sobre lo que se hace en nano, dame todo lo que tengo que poner en un copia y pega, ya sabes que quiero que me lo des tu como si fuera yo, no puedo tocar nada, esto es lo que veo:"
+- Código recibido: script Python para localizar y sustituir el apartado C01 del archivo lab7-respuestas.md.
+- Dónde se utilizó: Parte B, caso C01.
+- Propósito: Interpretación de resultados, asistencia de redacción y actualización de las respuestas.
+- Qué hace: Lee el archivo Markdown, sustituye el apartado C01 y conserva los restantes apartados de la plantilla.
+- Evidencia: docs/bitacora/lab7-respuestas.md y evidencias del C01 en docs/bitacora/lab7/evidencia/casos/.
+
+Se ha utilizado ChatGPT para redactar las respuestas y el texto complementario de Word a partir de las cifras obtenidas en las ejecuciones reales del laboratorio.

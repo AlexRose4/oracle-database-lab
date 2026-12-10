@@ -1,0 +1,14 @@
+== EVIDENCIA alumno=E013 hora=2026-12-10T09:55:18Z origen=t6/C01_validar
+== EVIDENCIA contenedor=3d096d1b67f6 dbid=1510161217 arranque=2026-12-10T09:49:25 scn=4684548
+
+SYS@FREE> ALTER SESSION SET CONTAINER = FREEPDB1;
+
+Session altered.
+
+SYS@FREE> SET ECHO OFF FEEDBACK OFF
+
+RESULTADO
+--------------------------------------------------------------------------------------------------------------
+OK    Con 2 sesiones se atiende lo mismo que con 8: 14 frente a 13.7 llamadas/s
+OK    La latencia p95 baja de 1041 ms a 165 ms (menos cola)
+OK    Línea base del panel registrada en T6.LINEA_BASE (caso C01)
