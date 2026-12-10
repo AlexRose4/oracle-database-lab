@@ -78,12 +78,47 @@ Evidencias:
 - docs/bitacora/lab7/evidencia/casos/20261210T150735Z_C04_observar.txt
 
 ## Parte D · C07 · EXPLAIN PLAN frente al plan real
+
 1. Copia el predicado que delata el problema en el plan real y explica de dónde sale.
+
+El predicado que identifica el problema es filter(TO_NUMBER("CODIGO_POSTAL")=:B1).
+La aplicación envía una variable de tipo NUMBER, mientras que la columna CODIGO_POSTAL es de tipo texto. Oracle realiza una conversión implícita sobre la columna, impidiendo el acceso mediante INDEX RANGE SCAN y provocando un recorrido completo de la tabla.
+Al corregir el tipo de dato de la variable se recupera el uso del índice IX_T6_PED_CP.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/casos/20261210T152159Z_C07_diagnosticar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T152238Z_C07_solucionar.txt
+
 2. Lecturas y p95 de V1 y V2. ¿Por qué EXPLAIN PLAN no lo vio?
 
+En V1 se obtienen 5.227 lecturas por búsqueda y un p95 de 50 ms. En V2 se reducen las lecturas a 95 y el p95 a 2 ms, consiguiendo una reducción del 98,18 % y del 96 %, respectivamente.
+EXPLAIN PLAN no ejecuta la consulta ni conoce el tipo real de la variable utilizada por la aplicación. Mediante DBMS_XPLAN.DISPLAY_CURSOR se puede consultar el plan real e identificar la conversión implícita.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/casos/20261210T152125Z_C07_entender.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T152310Z_C07_validar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T152339Z_C07_observar.txt
+
 ## Parte D · C08 · E-Rows frente a A-Rows
+
 1. Estimación y filas reales antes y después del grupo de columnas. ¿En qué línea del plan se separan por primera vez?
+
+Antes de crear el grupo de columnas, el optimizador estima 3 clientes frente a los 56 reales. La primera diferencia significativa aparece en la línea 3 del plan, correspondiente a TABLE ACCESS BY INDEX ROWID BATCHED sobre CLIENTE.
+Después de crear las estadísticas extendidas, la estimación aumenta a 50 clientes frente a los 56 reales. Se mantiene el mismo plan de ejecución y las 850 lecturas lógicas.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/casos/20261210T153316Z_C08_diagnosticar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T153347Z_C08_solucionar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T153419Z_C08_validar.txt
+
 2. ¿Por qué el optimizador multiplicaba mal las dos selectividades?
+
+El optimizador consideraba independientes las columnas CIUDAD y COMUNIDAD, multiplicando sus selectividades por separado. Sin embargo, ambas columnas están relacionadas, ya que cada ciudad pertenece a una única comunidad.
+Mediante las estadísticas extendidas se tienen en cuenta las 2.000 combinaciones distintas de ambas columnas, mejorando la estimación de las filas.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/casos/20261210T153246Z_C08_entender.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T153450Z_C08_observar.txt
 
 ## Parte E · C12 · Estadísticas obsoletas
 1. Filas según las estadísticas y reales; método de unión y lecturas antes y después.

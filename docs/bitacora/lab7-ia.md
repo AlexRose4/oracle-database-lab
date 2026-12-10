@@ -172,3 +172,18 @@ Se ha utilizado ChatGPT para redactar las respuestas y el texto complementario d
   - docs/bitacora/lab7/evidencia/casos/*_C04_*.txt
 
 Se ha utilizado ChatGPT para interpretar los resultados, redactar las respuestas y preparar el texto complementario de Word a partir de las ejecuciones reales del laboratorio.
+
+## Parte D · C07 y C08 · Asistencia recibida
+
+- Herramienta: ChatGPT.
+- Prompts literales: "seguimos" y "lo tengo, seguimos".
+- Código recibido: scripts Python para incorporar las respuestas de los casos C07 y C08 al archivo lab7-respuestas.md.
+- Dónde se utilizó: Parte D, optimización y planes de ejecución.
+- Propósito: Interpretación de planes de ejecución, asistencia de redacción y actualización de las respuestas.
+- Qué hace: Localiza los apartados C07 y C08 del archivo Markdown, incorpora las respuestas y conserva los restantes apartados.
+- Evidencias:
+  - docs/bitacora/lab7-respuestas.md
+  - docs/bitacora/lab7/evidencia/casos/*_C07_*.txt
+  - docs/bitacora/lab7/evidencia/casos/*_C08_*.txt
+
+Se ha utilizado ChatGPT para interpretar los planes de ejecución, analizar las diferencias entre las filas estimadas y reales, redactar las respuestas y preparar el texto complementario de Word a partir de las ejecuciones reales del laboratorio.
