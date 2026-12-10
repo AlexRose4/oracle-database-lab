@@ -157,3 +157,18 @@ Las ejecuciones en Terminal, la obtención de evidencias, la creación del Issue
 - Evidencia: docs/bitacora/lab7-respuestas.md y evidencias del C01 en docs/bitacora/lab7/evidencia/casos/.
 
 Se ha utilizado ChatGPT para redactar las respuestas y el texto complementario de Word a partir de las cifras obtenidas en las ejecuciones reales del laboratorio.
+
+## Parte C · C03 y C04 · Asistencia recibida
+
+- Herramienta: ChatGPT.
+- Prompt literal: "lo tengo, seguimos"
+- Código recibido: scripts Python para incorporar las respuestas de los casos C03 y C04 al archivo lab7-respuestas.md.
+- Dónde se utilizó: Parte C, procesamiento de operaciones.
+- Propósito: Interpretación de resultados, asistencia de redacción y actualización de las respuestas.
+- Qué hace: Localiza los apartados C03 y C04 del archivo Markdown, incorpora las respuestas y conserva los restantes apartados.
+- Evidencias:
+  - docs/bitacora/lab7-respuestas.md
+  - docs/bitacora/lab7/evidencia/casos/*_C03_*.txt
+  - docs/bitacora/lab7/evidencia/casos/*_C04_*.txt
+
+Se ha utilizado ChatGPT para interpretar los resultados, redactar las respuestas y preparar el texto complementario de Word a partir de las ejecuciones reales del laboratorio.

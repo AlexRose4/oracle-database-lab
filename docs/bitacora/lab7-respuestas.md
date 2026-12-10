@@ -38,12 +38,44 @@ Evidencia:
 - docs/bitacora/lab7/evidencia/casos/20261210T095548Z_C01_observar.txt
 
 ## Parte C · C03 · Literales y análisis completos
+
 1. Análisis completos y tiempo con literales, con variables de enlace y con CURSOR_SHARING = FORCE (tus cifras).
+
+Con valores literales se obtienen 5.047 análisis completos y un tiempo total de 1.920 ms. Con variables de enlace se reducen a 28 análisis completos y 210 ms. Con CURSOR_SHARING = FORCE se obtienen 28 análisis completos y 270 ms. La mejor opción es utilizar variables de enlace, reduciendo el tiempo total un 89,06 % respecto a los literales.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/casos/20261210T145417Z_C03_solucionar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T145523Z_C03_observar.txt
+
 2. ¿Por qué FORCE es un puente y no la solución? ¿Qué ve el DBA en V$SQL que lo delata (FORCE_MATCHING_SIGNATURE)?
 
+CURSOR_SHARING = FORCE es una solución temporal porque sustituye los valores literales por variables del sistema, pero no corrige el problema en la aplicación y puede afectar a la selectividad del optimizador.
+En V$SQL se observan 2.207 SQL_ID distintos con la misma FORCE_MATCHING_SIGNATURE y 2.207 ejecuciones, lo que indica que las consultas tienen la misma estructura y utilizan diferentes valores literales. La solución definitiva consiste en utilizar variables de enlace en la aplicación.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/casos/20261210T145338Z_C03_diagnosticar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T145523Z_C03_observar.txt
+
 ## Parte C · C04 · El informe que se desborda a TEMP
+
 1. Bloques de TEMP, tipo de pasada y tiempo del informe antes y después. ¿Qué hacía el disparador de logon?
+
+Antes de aplicar la solución, el informe tardaba 860 ms, escribía y leía 5.456 bloques en TEMP y realizaba una pasada (1 PASS). El disparador C04_LEGADO establecía la política de memoria en MANUAL y limitaba el área de ordenación a 1 MB.
+Tras eliminar el disparador, el informe completo tarda 800 ms, no utiliza bloques de TEMP y la ordenación se realiza en memoria (OPTIMAL). El informe TOP 100 tarda 100 ms y tampoco utiliza TEMP.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/casos/20261210T150240Z_C04_diagnosticar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T150307Z_C04_solucionar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T150735Z_C04_observar.txt
+
 2. ¿Por qué el TOP 100 cabe en memoria y el informe completo no?
+
+El TOP 100 necesita mantener únicamente las 100 filas mejor clasificadas durante la ordenación, reduciendo considerablemente la memoria necesaria. El informe completo debe ordenar un millón de filas, necesitando inicialmente 48 MB frente al límite de 1 MB establecido por el disparador.
+Con la gestión automática de PGA, el informe completo también consigue ejecutarse en memoria. No obstante, el TOP 100 reduce el tiempo de ejecución a 100 ms frente a los 800 ms del informe completo.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/casos/20261210T150240Z_C04_diagnosticar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T150735Z_C04_observar.txt
 
 ## Parte D · C07 · EXPLAIN PLAN frente al plan real
 1. Copia el predicado que delata el problema en el plan real y explica de dónde sale.
