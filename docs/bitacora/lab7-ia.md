@@ -187,3 +187,19 @@ Se ha utilizado ChatGPT para interpretar los resultados, redactar las respuestas
   - docs/bitacora/lab7/evidencia/casos/*_C08_*.txt
 
 Se ha utilizado ChatGPT para interpretar los planes de ejecución, analizar las diferencias entre las filas estimadas y reales, redactar las respuestas y preparar el texto complementario de Word a partir de las ejecuciones reales del laboratorio.
+
+## Parte E · C12, C13 y C14 · Asistencia recibida
+
+- Herramienta: ChatGPT.
+- Prompts literales: "lo tengo, seguimos" y "seguimos, que tiempo nos queda para terminar en horasa?".
+- Código recibido: scripts Python para incorporar las respuestas de los casos C12, C13 y C14 al archivo lab7-respuestas.md.
+- Dónde se utilizó: Parte E, índices, estadísticas y selectividad.
+- Propósito: Interpretación de resultados, asistencia de redacción y actualización de las respuestas.
+- Qué hace: Localiza los apartados C12, C13 y C14 del archivo Markdown, incorpora las respuestas y conserva los restantes apartados.
+- Evidencias:
+  - docs/bitacora/lab7-respuestas.md
+  - docs/bitacora/lab7/evidencia/casos/*_C12_*.txt
+  - docs/bitacora/lab7/evidencia/casos/*_C13_*.txt
+  - docs/bitacora/lab7/evidencia/casos/*_C14_*.txt
+
+Se ha utilizado ChatGPT para interpretar las estadísticas, analizar los planes de ejecución, comparar las lecturas lógicas y la generación de redo, redactar las respuestas y preparar el texto complementario de Word a partir de las ejecuciones reales del laboratorio.

@@ -121,16 +121,70 @@ Evidencias:
 - docs/bitacora/lab7/evidencia/casos/20261210T153450Z_C08_observar.txt
 
 ## Parte E · C12 · Estadísticas obsoletas
+
 1. Filas según las estadísticas y reales; método de unión y lecturas antes y después.
+
+Antes de actualizar las estadísticas, Oracle considera que la tabla CARRITO contiene 100 filas frente a las 200.100 reales, seleccionando NESTED LOOPS y realizando 212.373 lecturas lógicas.
+Tras actualizar las estadísticas mediante DBMS_STATS.GATHER_TABLE_STATS, el optimizador utiliza HASH JOIN y reduce las lecturas lógicas a 5.907, consiguiendo una reducción del 97,22 %. Las estadísticas quedan actualizadas con STALE = NO.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/casos/20261210T160950Z_C12_entender.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T161016Z_C12_diagnosticar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T161055Z_C12_solucionar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T161131Z_C12_validar.txt
+
 2. ¿Por qué la tarea automática no lo habría arreglado a tiempo? ¿Quién debe recoger y cuándo?
 
+La recogida automática de estadísticas está habilitada, pero se realiza durante las ventanas de mantenimiento. En este caso, la ventana comienza a las 22:00 y tiene una duración de cuatro horas, por lo que una carga realizada a las 03:00 queda fuera de ella.
+El propio proceso de carga debe actualizar las estadísticas al finalizar mediante DBMS_STATS.GATHER_TABLE_STATS, evitando que el optimizador utilice información obsoleta en los informes posteriores.
+
+Evidencia:
+- docs/bitacora/lab7/evidencia/casos/20261210T161157Z_C12_observar.txt
+
 ## Parte E · C13 · El ciclo de estadísticas con red
+
 1. Describe el ciclo que seguiste (pendientes, probar, publicar, restaurar, bloquear) con la vista que comprueba cada paso.
+
+Se establece PUBLISH = FALSE y se recogen las estadísticas pendientes, comprobándolas mediante DBA_TAB_PENDING_STATS.
+Se prueban en una única sesión mediante OPTIMIZER_USE_PENDING_STATISTICS = TRUE y PLAN_TABLE, mejorando la estimación de 250.000 a 185.277 filas, coincidiendo con las reales.
+Se publican mediante PUBLISH_PENDING_STATS y se comprueban en DBA_TAB_STATISTICS y DBA_TAB_COL_STATISTICS.
+Se consulta DBA_TAB_STATS_HISTORY, con una retención de 31 días, y se ejecuta RESTORE_TABLE_STATS, aunque el histograma continúa siendo FREQUENCY en ese momento.
+Finalmente, se bloquean las estadísticas mediante LOCK_TABLE_STATS, comprobando STATTYPE_LOCKED = ALL en DBA_TAB_STATISTICS.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/casos/20261210T161905Z_C13_entender.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T162007Z_C13_solucionar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T162140Z_C13_validar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T162211Z_C13_observar.txt
+
 2. ¿Qué error obtuviste al recoger sobre estadísticas bloqueadas y cómo se recoge si de verdad hace falta?
 
+Se obtiene el error ORA-20005, indicando que las estadísticas del objeto están bloqueadas (STATTYPE = ALL).
+Si es necesario recogerlas, se puede utilizar DBMS_STATS.GATHER_TABLE_STATS con FORCE => TRUE, o desbloquearlas previamente mediante UNLOCK_TABLE_STATS.
+En la práctica se desbloquean las estadísticas, se recupera el estado inicial de los 135.277 pedidos modificados y se vuelven a recoger las estadísticas.
+
+Evidencia:
+- docs/bitacora/lab7/evidencia/casos/20261210T162211Z_C13_observar.txt
+
 ## Parte E · C14 · El índice invisible
+
 1. Lecturas por apertura del panel antes y después. ¿Cómo probaste el índice sin que lo viera nadie más?
+
+Antes de crear el índice se realizan 5.266 lecturas lógicas por apertura del panel, con un tiempo de 16,2 ms. Tras crear el índice compuesto IX_T6_C14_PEND, las lecturas se reducen a 118 y el tiempo a 0,28 ms.
+El índice se crea como INVISIBLE y se prueba en una única sesión mediante OPTIMIZER_USE_INVISIBLE_INDEXES = TRUE. Una vez comprobado su funcionamiento, se restablece el parámetro y se publica el índice mediante ALTER INDEX VISIBLE.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/casos/20261210T162839Z_C14_provocar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T163041Z_C14_solucionar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T163125Z_C14_validar.txt
+
 2. Redo con el índice INVISIBLE y VISIBLE: ¿qué demuestra?
+
+Al modificar el canal de 20.000 pedidos, se generan 9.007 KB de redo sin mantener el índice, 10.403 KB con el índice INVISIBLE y 10.402 KB con el índice VISIBLE.
+Estos resultados demuestran que un índice invisible tiene prácticamente el mismo coste de mantenimiento que uno visible. Aunque el optimizador no lo utiliza por defecto, Oracle continúa manteniéndolo durante las operaciones DML.
+
+Evidencia:
+- docs/bitacora/lab7/evidencia/casos/20261210T163157Z_C14_observar.txt
 
 ## Parte F · C17 · INC-604 con AWR, ASH y ADDM
 1. SLI y SLO; p95 antes y después; instantáneas AWR que usaste.
