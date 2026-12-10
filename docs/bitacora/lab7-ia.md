@@ -203,3 +203,19 @@ Se ha utilizado ChatGPT para interpretar los planes de ejecución, analizar las 
   - docs/bitacora/lab7/evidencia/casos/*_C14_*.txt
 
 Se ha utilizado ChatGPT para interpretar las estadísticas, analizar los planes de ejecución, comparar las lecturas lógicas y la generación de redo, redactar las respuestas y preparar el texto complementario de Word a partir de las ejecuciones reales del laboratorio.
+
+## Parte F · C17 y C18 · Asistencia recibida
+
+- Herramienta: ChatGPT.
+- Prompt literal: "lo tengo".
+- Código recibido: scripts Python para incorporar las respuestas de C17 y C18 y completar las referencias de las instantáneas AWR.
+- Dónde se utilizó: Parte F, diagnóstico avanzado del rendimiento.
+- Propósito: Interpretación de resultados, asistencia de redacción y actualización de las respuestas.
+- Qué hace: Actualiza los apartados C17 y C18 conservando el resto de la plantilla. También se ha utilizado una consulta SQL para recuperar los identificadores de las instantáneas AWR.
+- Evidencias:
+  - docs/bitacora/lab7-respuestas.md
+  - docs/bitacora/lab7/evidencia/casos/*_C17_*.txt
+  - docs/bitacora/lab7/evidencia/casos/*_C18_*.txt
+  - docs/bitacora/lab7/evidencia/casos/C17_instantaneas_AWR_E013.txt
+
+Se ha utilizado ChatGPT para interpretar los resultados de AWR, ASH, ADDM y SQL Plan Management, comparar las métricas de rendimiento, redactar las respuestas y preparar el texto complementario de Word a partir de las ejecuciones reales del laboratorio.

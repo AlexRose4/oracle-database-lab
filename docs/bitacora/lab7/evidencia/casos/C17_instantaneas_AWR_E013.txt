@@ -1,0 +1,11 @@
+
+Session altered.
+
+
+ETQ		   SNAP_ID
+--------------- ----------
+V1_INI			58
+V1_FIN			59
+V2_INI			60
+V2_FIN			61
+

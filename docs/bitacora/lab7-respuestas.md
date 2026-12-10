@@ -187,12 +187,49 @@ Evidencia:
 - docs/bitacora/lab7/evidencia/casos/20261210T163157Z_C14_observar.txt
 
 ## Parte F · C17 · INC-604 con AWR, ASH y ADDM
+
 1. SLI y SLO; p95 antes y después; instantáneas AWR que usaste.
+
+El SLI utilizado es la latencia P95 de las búsquedas y el SLO establece un tiempo inferior a 20 ms. Inicialmente se obtiene un p95 de 89,5 ms, incumpliendo el objetivo, y después de aplicar la solución se reduce a 1,17 ms.
+Se utilizan las instantáneas AWR 58 y 59 para analizar la carga inicial (V1), y las instantáneas 60 y 61 para analizar la carga optimizada (V2). Al repetir la carga con 3 sesiones durante 120 segundos, las búsquedas aumentan de 4.550 a 28.914 y las lecturas por ejecución se reducen de 5.260 a 95.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/casos/20261210T164151Z_C17_provocar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T165118Z_C17_entender.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T165508Z_C17_validar.txt
+- docs/bitacora/lab7/evidencia/casos/C17_instantaneas_AWR_E013.txt
+
 2. ¿Qué dijeron ASH, AWR y ADDM, y qué no podían decirte? ¿Cuál fue el ÚNICO cambio?
 
+ASH identifica 3 muestras ON CPU asociadas al SQL_ID 0dbx7196jdajy. AWR registra 4.448 ejecuciones, 242,9 segundos acumulados y 5.260 lecturas por ejecución. ADDM identifica las sentencias SQL como principal problema, con un impacto del 85,71 %, y la limitación de CPU con un 20,52 %.
+Estas herramientas permiten localizar y cuantificar el problema, pero la causa raíz se identifica al consultar el plan real, donde aparece TO_NUMBER sobre CODIGO_POSTAL.
+El único cambio consiste en utilizar VARCHAR2 en lugar de NUMBER en el parámetro de búsqueda, recuperando el acceso mediante el índice IX_T6_PED_CP.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/casos/20261210T165150Z_C17_diagnosticar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T165236Z_C17_solucionar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T165739Z_C17_observar.txt
+
 ## Parte F · C18 · SQL Plan Management
+
 1. PLAN_HASH_VALUE y lecturas del lunes, del martes y con la línea base.
+
+El lunes se utiliza el plan 1767728868, con 194 lecturas por ejecución y un tiempo de 3,6 ms. El martes, tras eliminarse el histograma de ESTADO, se utiliza el plan 2571571058, aumentando las lecturas a 5.227 y el tiempo a 17,1 ms.
+Mediante SQL Plan Management se recupera el plan del lunes desde las instantáneas AWR 66 y 67, reduciendo las lecturas a 188 y el tiempo a 9,5 ms, sin modificar las estadísticas del martes.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/casos/20261210T223818Z_C18_provocar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T224030Z_C18_solucionar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T224122Z_C18_validar.txt
+
 2. ¿Qué hizo la evolución con el plan nuevo y por qué? ¿Qué queda pendiente para que no vuelva a pasar?
+
+La evolución de planes compara el nuevo plan con el aceptado anteriormente. El nuevo plan no cumple el criterio de mejora, por lo que permanece como no aceptado y se conserva la línea base eficiente.
+Queda pendiente corregir la preferencia METHOD_OPT de la tabla PEDIDO, recuperando el histograma de ESTADO y aplicando una política adecuada de recogida y validación de estadísticas. SPM protege el plan, pero no corrige la causa original del problema.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/casos/20261210T223930Z_C18_diagnosticar.txt
+- docs/bitacora/lab7/evidencia/casos/20261210T224155Z_C18_observar.txt
 
 ## Parte G · Incidente 1 · INC-6NN
 - **Síntoma (con números):**
