@@ -2,6 +2,21 @@ He leído la política de uso de IA de la asignatura.
 
 # Declaración de uso de IA · Lab 7 · E013
 
+## Alcance de la asistencia
+
+- Seguimiento del guion del Laboratorio 7.
+- Consultas técnicas sobre Oracle y sus herramientas.
+- Adaptación de comandos al entorno macOS y Docker.
+- Interpretación de resultados y métricas de rendimiento.
+- Asistencia en la elaboración de código SQL y Python.
+- Apoyo en la organización y redacción de la documentación.
+
+Las ejecuciones, la obtención de evidencias, las
+comprobaciones en Oracle y las operaciones de GitHub
+han sido realizadas personalmente por el alumno E013.
+
+Las siguientes entradas detallan la asistencia recibida.
+
 ## Entrada 1
 
 - **Herramienta:** ChatGPT.
@@ -140,12 +155,6 @@ sed -i '' "s/E0NN/E013/g" docs/bitacora/lab7-respuestas.md
 
 Estos comandos sustituyen el código de alumno de las plantillas por el código E013.
 
-## Consideraciones sobre el uso de IA
-
-ChatGPT se ha utilizado como apoyo técnico, para adaptar comandos, interpretar resultados, organizar la documentación y proponer textos.
-
-Las ejecuciones en Terminal, la obtención de evidencias, la creación del Issue y las operaciones realizadas hasta este momento en GitHub se han efectuado personalmente desde mi entorno de trabajo.
-
 ## Parte B · C01 · Asistencia recibida
 
 - Herramienta: ChatGPT.
@@ -155,8 +164,6 @@ Las ejecuciones en Terminal, la obtención de evidencias, la creación del Issue
 - Propósito: Interpretación de resultados, asistencia de redacción y actualización de las respuestas.
 - Qué hace: Lee el archivo Markdown, sustituye el apartado C01 y conserva los restantes apartados de la plantilla.
 - Evidencia: docs/bitacora/lab7-respuestas.md y evidencias del C01 en docs/bitacora/lab7/evidencia/casos/.
-
-Se ha utilizado ChatGPT para redactar las respuestas y el texto complementario de Word a partir de las cifras obtenidas en las ejecuciones reales del laboratorio.
 
 ## Parte C · C03 y C04 · Asistencia recibida
 
@@ -171,8 +178,6 @@ Se ha utilizado ChatGPT para redactar las respuestas y el texto complementario d
   - docs/bitacora/lab7/evidencia/casos/*_C03_*.txt
   - docs/bitacora/lab7/evidencia/casos/*_C04_*.txt
 
-Se ha utilizado ChatGPT para interpretar los resultados, redactar las respuestas y preparar el texto complementario de Word a partir de las ejecuciones reales del laboratorio.
-
 ## Parte D · C07 y C08 · Asistencia recibida
 
 - Herramienta: ChatGPT.
@@ -185,8 +190,6 @@ Se ha utilizado ChatGPT para interpretar los resultados, redactar las respuestas
   - docs/bitacora/lab7-respuestas.md
   - docs/bitacora/lab7/evidencia/casos/*_C07_*.txt
   - docs/bitacora/lab7/evidencia/casos/*_C08_*.txt
-
-Se ha utilizado ChatGPT para interpretar los planes de ejecución, analizar las diferencias entre las filas estimadas y reales, redactar las respuestas y preparar el texto complementario de Word a partir de las ejecuciones reales del laboratorio.
 
 ## Parte E · C12, C13 y C14 · Asistencia recibida
 
@@ -202,8 +205,6 @@ Se ha utilizado ChatGPT para interpretar los planes de ejecución, analizar las 
   - docs/bitacora/lab7/evidencia/casos/*_C13_*.txt
   - docs/bitacora/lab7/evidencia/casos/*_C14_*.txt
 
-Se ha utilizado ChatGPT para interpretar las estadísticas, analizar los planes de ejecución, comparar las lecturas lógicas y la generación de redo, redactar las respuestas y preparar el texto complementario de Word a partir de las ejecuciones reales del laboratorio.
-
 ## Parte F · C17 y C18 · Asistencia recibida
 
 - Herramienta: ChatGPT.
@@ -218,4 +219,62 @@ Se ha utilizado ChatGPT para interpretar las estadísticas, analizar los planes 
   - docs/bitacora/lab7/evidencia/casos/*_C18_*.txt
   - docs/bitacora/lab7/evidencia/casos/C17_instantaneas_AWR_E013.txt
 
-Se ha utilizado ChatGPT para interpretar los resultados de AWR, ASH, ADDM y SQL Plan Management, comparar las métricas de rendimiento, redactar las respuestas y preparar el texto complementario de Word a partir de las ejecuciones reales del laboratorio.
+
+## Parte G · Resolución de incidentes E013
+
+- Herramienta: ChatGPT.
+- Propósito: asistencia en el diagnóstico, interpretación de resultados, elaboración de comandos SQL y documentación de los incidentes personalizados.
+- Dónde se utilizó: INC-607, INC-608 e INC-609.
+
+### INC-607 · SQL Plan Management
+
+Código SQL utilizado para eliminar la línea base perjudicial:
+
+    DECLARE
+        n PLS_INTEGER;
+    BEGIN
+        n := DBMS_SPM.DROP_SQL_PLAN_BASELINE(
+            sql_handle => 'SQL_68ec219200df8fe9',
+            plan_name => 'SQL_PLAN_6jv11k80dz3z995a18d93'
+        );
+        DBMS_OUTPUT.PUT_LINE('Planes eliminados: ' || n);
+    END;
+    /
+
+Finalidad: retirar el plan fijado que impedía utilizar el índice.
+
+Evidencia:
+- docs/bitacora/lab7/evidencia/herramientas/20261210T231319Z_t6-plan.txt
+- docs/bitacora/lab7/evidencia/incidentes/20261210T231446Z_INC-607_verificar.txt
+
+### INC-608 · Estadísticas del optimizador
+
+Código SQL utilizado:
+
+    EXEC DBMS_STATS.SET_TABLE_PREFS('T6', 'PEDIDO', 'METHOD_OPT', 'FOR ALL COLUMNS SIZE 1 FOR COLUMNS SIZE 254 ESTADO');
+
+    EXEC DBMS_STATS.GATHER_TABLE_STATS('T6', 'PEDIDO', no_invalidate => FALSE);
+
+Finalidad: recuperar el histograma de ESTADO y conservarlo en futuras recogidas de estadísticas.
+
+Evidencia:
+- docs/bitacora/lab7/evidencia/herramientas/20261210T233103Z_t6-estad.txt
+- docs/bitacora/lab7/evidencia/incidentes/20261210T233359Z_INC-608_verificar.txt
+
+### INC-609 · PGA y memoria de trabajo
+
+Código SQL utilizado:
+
+    ALTER TRIGGER T6.TRG_SESION_APLICACION DISABLE;
+
+Finalidad: desactivar la configuración heredada de memoria manual y recuperar la gestión automática de las áreas de trabajo.
+
+Evidencia:
+- docs/bitacora/lab7/evidencia/herramientas/20261211T103934Z_t6-memoria.txt
+- docs/bitacora/lab7/evidencia/incidentes/20261211T104306Z_INC-609_verificar.txt
+
+### Documentación complementaria
+
+Se ha recibido asistencia para las consultas de diagnóstico, los scripts Python de actualización de los archivos Markdown y la redacción de las respuestas y la memoria complementaria.
+
+Las operaciones SQL, las verificaciones y la obtención de resultados se han ejecutado personalmente en el entorno del alumno E013.

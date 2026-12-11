@@ -231,29 +231,135 @@ Evidencias:
 - docs/bitacora/lab7/evidencia/casos/20261210T223930Z_C18_diagnosticar.txt
 - docs/bitacora/lab7/evidencia/casos/20261210T224155Z_C18_observar.txt
 
-## Parte G · Incidente 1 · INC-6NN
+## Parte G · Incidente 1 · INC-607
+
 - **Síntoma (con números):**
+
+El historial de pedidos del cliente 2261 presenta problemas de rendimiento. Durante la prueba realizada como SYS se obtienen 14 pedidos, con un tiempo de ejecución de 146,2 ms y 6.654 lecturas lógicas.
+
 - **Playbook y pasos seguidos (herramientas y vistas):**
+
+Se sigue el playbook PB-3 y el runbook RB-4. Se utiliza t6 spm lista inc607 para localizar la línea base fijada, V$SQL para identificar el SQL_ID 7xs9wx1ynqr39 y t6 plan para consultar el plan real. Las primeras búsquedas no devuelven resultados debido al vaciado de la caché de cursores, por lo que se reproduce la consulta.
+
 - **Causa raíz:**
+
+Existe una línea base SQL con FIXED = YES que obliga al optimizador a utilizar el plan 2571571058, realizando un TABLE ACCESS FULL sobre PEDIDO a pesar de disponer de un índice adecuado sobre ID_CLIENTE.
+
 - **Arreglo aplicado (órdenes exactas) y por qué ese:**
+
+Se elimina únicamente la línea base perjudicial, sin modificar los índices ni las estadísticas, mediante las siguientes órdenes:
+
+    SET SERVEROUTPUT ON
+    DECLARE
+        n PLS_INTEGER;
+    BEGIN
+        n := DBMS_SPM.DROP_SQL_PLAN_BASELINE(
+            sql_handle => 'SQL_68ec219200df8fe9',
+            plan_name => 'SQL_PLAN_6jv11k80dz3z995a18d93'
+        );
+        DBMS_OUTPUT.PUT_LINE('Planes eliminados: ' || n);
+    END;
+    /
+
+El resultado confirma la eliminación de un único plan.
+
 - **Verificación (archivo de evidencia con todo OK):**
+
+Se ejecuta incidente INC-607 verificar, obteniendo cuatro comprobaciones OK. La aplicación vuelve a utilizar el índice de ID_CLIENTE y se obtienen 360 lecturas lógicas de media en tres ejecuciones. La medición inicial se realizó como SYS, por lo que las condiciones de ambas mediciones no son exactamente iguales.
+
 - **Prevención (qué evitaría que se repita):**
 
-## Parte G · Incidente 2 · INC-6NN
+Comprobar el rendimiento de los planes antes de aceptarlos o fijarlos mediante SQL Plan Management. Utilizar la evolución de planes y revisar las líneas base fijadas para evitar mantener planes perjudiciales.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/incidentes/20261210T230439Z_INC-607_romper.txt
+- docs/bitacora/lab7/evidencia/herramientas/20261210T230550Z_t6-spm.txt
+- docs/bitacora/lab7/evidencia/herramientas/20261210T231319Z_t6-plan.txt
+- docs/bitacora/lab7/evidencia/incidentes/20261210T231446Z_INC-607_verificar.txt
+
+## Parte G · Incidente 2 · INC-608
+
 - **Síntoma (con números):**
+
+El informe de pedidos por estado presenta problemas de rendimiento tras el mantenimiento nocturno. Para el estado D, correspondiente a la semilla 13, el optimizador estima 250.000 filas frente a las 28.007 reales.
+
 - **Playbook y pasos seguidos (herramientas y vistas):**
+
+Se sigue el playbook PB-3 y el runbook RB-2. Mediante t6 estad PEDIDO se comprueban las estadísticas, los histogramas, el historial y las preferencias de recogida. Se consulta la distribución real de los pedidos y se realiza una verificación inicial, obteniendo tres comprobaciones con FALLO.
+
 - **Causa raíz:**
+
+La preferencia METHOD_OPT está configurada como FOR ALL COLUMNS SIZE 1, eliminando el histograma de ESTADO durante la recogida de estadísticas. El optimizador considera que los cuatro estados tienen una distribución uniforme, aunque realmente no es así.
+
 - **Arreglo aplicado (órdenes exactas) y por qué ese:**
+
+Se modifica la preferencia de recogida para conservar el histograma de ESTADO y se actualizan las estadísticas mediante las siguientes órdenes:
+
+    EXEC DBMS_STATS.SET_TABLE_PREFS('T6', 'PEDIDO', 'METHOD_OPT', 'FOR ALL COLUMNS SIZE 1 FOR COLUMNS SIZE 254 ESTADO');
+
+    EXEC DBMS_STATS.GATHER_TABLE_STATS('T6', 'PEDIDO', no_invalidate => FALSE);
+
+Se obtiene un histograma de tipo FREQUENCY y se corrige la configuración persistente sin modificar los índices.
+
 - **Verificación (archivo de evidencia con todo OK):**
+
+Se ejecuta incidente INC-608 verificar, obteniendo cuatro comprobaciones OK. La estimación pasa de 250.000 a 28.007 filas, coincidiendo con el número real. También se confirma que la próxima recogida conservará el histograma.
+
 - **Prevención (qué evitaría que se repita):**
 
-## Parte G · Incidente 3 · INC-6NN
+Mantener una preferencia METHOD_OPT adecuada para la distribución de los datos y comprobar los histogramas después de las recogidas de estadísticas. Probar las nuevas estadísticas antes de publicarlas cuando exista riesgo de regresión.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/incidentes/20261210T232956Z_INC-608_romper.txt
+- docs/bitacora/lab7/evidencia/herramientas/20261210T233103Z_t6-estad.txt
+- docs/bitacora/lab7/evidencia/incidentes/20261210T233226Z_INC-608_verificar.txt
+- docs/bitacora/lab7/evidencia/incidentes/20261210T233359Z_INC-608_verificar.txt
+
+## Parte G · Incidente 3 · INC-609
+
 - **Síntoma (con números):**
+
+Informe de ventas por cliente lento, con desbordamiento a TEMP según el ticket. PGA configurada en 512 MB, con 400 MB asignados y un acierto estimado del 100 % según el asesor.
+
 - **Playbook y pasos seguidos (herramientas y vistas):**
+
+    PB-4 y RB-1
+    t6 memoria
+    t6 sesiones
+    DBA_TRIGGERS
+
 - **Causa raíz:**
+
+    Disparador: T6.TRG_SESION_APLICACION
+    WORKAREA_SIZE_POLICY = MANUAL
+    SORT_AREA_SIZE = 160 KB
+    HASH_AREA_SIZE = 320 KB
+
 - **Arreglo aplicado (órdenes exactas) y por qué ese:**
+
+    ALTER TRIGGER T6.TRG_SESION_APLICACION DISABLE;
+
+Cambio reversible, sin eliminar el disparador ni aumentar la PGA.
+
 - **Verificación (archivo de evidencia con todo OK):**
+
+    incidente INC-609 verificar
+
+    Cuatro comprobaciones OK.
+    WORKAREA_SIZE_POLICY = AUTO.
+    Ejecuciones ONE PASS: 0.
+    Ejecuciones MULTIPASS: 0.
+    Sin disparadores de inicio de sesión activos que modifiquen la memoria de T6_APP.
+
 - **Prevención (qué evitaría que se repita):**
+
+Revisar las configuraciones heredadas y los disparadores de inicio de sesión antes de modificar la memoria global. Mantener la gestión automática de las áreas de trabajo.
+
+Evidencias:
+- docs/bitacora/lab7/evidencia/incidentes/20261211T103806Z_INC-609_romper.txt
+- docs/bitacora/lab7/evidencia/herramientas/20261211T103934Z_t6-memoria.txt
+- docs/bitacora/lab7/evidencia/herramientas/20261211T104019Z_t6-sesiones.txt
+- docs/bitacora/lab7/evidencia/incidentes/20261211T104306Z_INC-609_verificar.txt
 
 ## Parte H · Reflexión
 1. De todo el laboratorio, ¿qué cambio dio más mejora por menos riesgo? Justifícalo con tus números.

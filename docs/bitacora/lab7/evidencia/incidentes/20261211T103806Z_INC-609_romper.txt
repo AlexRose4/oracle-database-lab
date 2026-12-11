@@ -1,0 +1,7 @@
+== EVIDENCIA alumno=E013 hora=2026-12-11T10:38:06Z origen=t6/INC-609_romper
+== EVIDENCIA contenedor=3d096d1b67f6 dbid=1510161217 arranque=2026-12-11T10:35:55 scn=5769465
+== INC-609 · romper · alumno E013 · semilla 13
+
+Session altered.
+
+Roto: los informes de la aplicación (cuenta T6_APP) ya no son los de ayer.

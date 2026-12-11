@@ -1,0 +1,12 @@
+== EVIDENCIA alumno=E013 hora=2026-12-11T10:40:19Z origen=t6/sesiones
+== EVIDENCIA contenedor=3d096d1b67f6 dbid=1510161217 arranque=2026-12-11T10:35:55 scn=5769536
+
+       SID    SERIAL# USERNAME           MODULE         ACTION         SQL_ID        STATUS
+---------- ---------- ------------------ -------------- -------------- ------------- ----------
+BLOQUEADA                                   EVENTO                         SEG_EN_LLAMADA
+------------------------------------------- ------------------------------ --------------
+        64       1839 SYS                sqlplus@3d096d                gk7b08nbskz1n INACTIVE
+                                         1b67f6 (TNS V1
+                                         -V3)
+-                                           SQL*Net message from client               190
+

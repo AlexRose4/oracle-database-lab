@@ -1,0 +1,17 @@
+== EVIDENCIA alumno=E013 hora=2026-12-10T23:08:19Z origen=t6/top
+== EVIDENCIA contenedor=3d096d1b67f6 dbid=1510161217 arranque=2026-12-10T09:49:25 scn=4763309
+== Top 10 sentencias por elapsed (filtro: -) ==
+
+SQL_ID         PLAN_HASH       EJEC SEG_TOTAL    MS_EJEC  GETS_EJEC FILAS_EJEC TEXTO
+------------- ---------- ---------- --------- ---------- ---------- ---------- ------------------------------------------
+00t1jxa7jzjh8          0       1231       1.1        0.9          5          1 declare active_pid NUMBER; active_part_rc
+0sbbcuruzd66f 2239883476      25700       0.5        0.0          3          1 select /*+ rule */ bucket_cnt, row_cnt, ca
+121ffmrc95v7g 2542797530        648       0.3        0.5          8          2 select i.obj#,i.ts#,i.file#,i.block#,i.int
+a4gww0vsbt5gh  413532705       1231       0.3        0.2          2          1 SELECT NVL(MAX(PARTITION_ID), 0) FROM COMM
+gzus346fntazp 3903051286       1231       0.2        0.2          2          1 select nvl(count(1), 0) from commit_scn_lo
+7qb74y7hp6cwd 3154421282        346       0.2        0.6          8          1  select st.dbid, st.atskid, nvl(ctl.instan
+dmbwnudyzg4wj  903671040          1       0.2      163.9         16          0 SELECT sql_id, child_number, plan_hash_val
+gg4269s70kbra 3526770254       1314       0.2        0.1          5          1 select /*+ rule */ t.ts#,t.file#,t.block#,
+9n40brmn38yn4 1393464357          1       0.2      155.4       1821          1 SELECT sql_handle, plan_name, enabled, acc
+f6rzrh96swb4h 1388734953       4924       0.1        0.0          0          1 SELECT :B1
+-- Siguiente paso: «t6 plan SQL_ID» para ver el plan real de la que más pesa.

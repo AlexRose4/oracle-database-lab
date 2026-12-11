@@ -1,0 +1,7 @@
+== EVIDENCIA alumno=E013 hora=2026-12-11T10:43:06Z origen=t6/INC-609_verificar
+== EVIDENCIA contenedor=3d096d1b67f6 dbid=1510161217 arranque=2026-12-11T10:35:55 scn=5770163
+== INC-609 · verificar · alumno E013 · semilla 13
+OK    Incidente INC-609 roto para E013 (semilla 13) el 2026-12-11 10:38 · sort_area_size = 160 KB
+OK    Una sesión nueva de T6_APP trabaja con workarea_size_policy = AUTO
+OK    El informe no se desborda a TEMP (una pasada: 0, varias: 0)
+OK    Ningún disparador de logon activo cambia la memoria de T6_APP
