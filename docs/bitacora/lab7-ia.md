@@ -24,11 +24,7 @@ A continuación se documenta la asistencia recibida.
 ## Entrada 1
 
 - **Herramienta:** ChatGPT.
-- **Prompt (literal, copiado tal cual):**
-
-```text
-vamos a empezar. Si en elagun momento tengo que poner un numero, me lo dices, ya que lo tengo (auqneue puedes saber cual es en el anterior char) creo que era el 13 pero habia que pone algo delante. Dime como empezamos, que voy poniendo en el word, con enunciados , capturs y demas
-```
+- Prompt original: omitido por privacidad.
 
 - **Código recibido:**
 
@@ -49,11 +45,7 @@ df -h ~
 ## Entrada 2
 
 - **Herramienta:** ChatGPT.
-- **Prompt (literal, copiado tal cual):**
-
-```text
-la ruta del zip es esta: /Users/alexrose/Desktop/UCAM/Ingeniería Informática/Cuarto Curso/Admon BBDD/Tareas/Práctica 8/P2_Lab7_v1.0_Estudiante.zip
-```
+- Prompt original: omitido por privacidad.
 
 - **Código recibido:**
 
@@ -75,11 +67,7 @@ ls scripts/t6 scripts/lab7
 ## Entrada 3
 
 - **Herramienta:** ChatGPT.
-- **Prompt (literal, copiado tal cual):**
-
-```text
-antes de seguir, quiero que todo me lo vayas indicando tu, lo que poner el terminaql, lo que poner en word con las captura, solo quiero ir copiando y pegando, ya que no tengo tiempo; usa siempre un lenguaje similar al mio
-```
+- Prompt original: omitido por privacidad.
 
 - **Código recibido:** No aplica a la asistencia de redacción.
 - **Dónde lo usé:** Documentación complementaria del laboratorio.
@@ -90,11 +78,7 @@ antes de seguir, quiero que todo me lo vayas indicando tu, lo que poner el termi
 ## Entrada 4
 
 - **Herramienta:** ChatGPT.
-- **Prompt (literal, copiado tal cual):**
-
-```text
-seguimos, vamos vamos
-```
+- Prompt original: omitido por privacidad.
 
 - **Código recibido:**
 
@@ -113,11 +97,7 @@ bash scripts/ops/alumno.sh
 ## Entrada 5
 
 - **Herramienta:** ChatGPT.
-- **Prompt (literal, copiado tal cual):**
-
-```text
-dame lo stexto es castellano
-```
+- Prompt original: omitido por privacidad.
 
 - **Código recibido:** No aplica.
 - **Dónde lo usé:** Parte A.6. Issue #13.
@@ -128,11 +108,7 @@ dame lo stexto es castellano
 ## Entrada 6
 
 - **Herramienta:** ChatGPT.
-- **Prompt (literal, copiado tal cual):**
-
-```text
-sobre la captura 12, me sale todo esto:
-```
+- Prompt original: omitido por privacidad.
 
 - **Código recibido:**
 
@@ -185,7 +161,7 @@ Estos comandos sustituyen el código de alumno de las plantillas por el código 
 ## Parte D · C07 y C08 · Asistencia recibida
 
 - Herramienta: ChatGPT.
-- Prompts literales: "seguimos" y "lo tengo, seguimos".
+- Prompt original: omitido por privacidad.
 - Código recibido: scripts Python para incorporar las respuestas de los casos C07 y C08 al archivo lab7-respuestas.md.
 - Dónde se utilizó: Parte D, optimización y planes de ejecución.
 - Propósito: Interpretación de planes de ejecución, asistencia de redacción y actualización de las respuestas.
@@ -198,7 +174,7 @@ Estos comandos sustituyen el código de alumno de las plantillas por el código 
 ## Parte E · C12, C13 y C14 · Asistencia recibida
 
 - Herramienta: ChatGPT.
-- Prompts literales: "lo tengo, seguimos" y "seguimos, que tiempo nos queda para terminar en horasa?".
+- Prompt original: omitido por privacidad.
 - Código recibido: scripts Python para incorporar las respuestas de los casos C12, C13 y C14 al archivo lab7-respuestas.md.
 - Dónde se utilizó: Parte E, índices, estadísticas y selectividad.
 - Propósito: Interpretación de resultados, asistencia de redacción y actualización de las respuestas.
