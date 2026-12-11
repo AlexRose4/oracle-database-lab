@@ -1,0 +1,13 @@
+== EVIDENCIA alumno=E013 hora=2026-12-11T11:15:33Z origen=t6/C17_instantaneas_AWR
+== EVIDENCIA contenedor=3d096d1b67f6 dbid=1510161217 arranque=2026-12-11T10:35:55 scn=5776088
+
+Session altered.
+
+
+ETQ		   SNAP_ID
+--------------- ----------
+V1_INI			58
+V1_FIN			59
+V2_INI			60
+V2_FIN			61
+
