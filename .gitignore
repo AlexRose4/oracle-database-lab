@@ -2,3 +2,12 @@
 config/.env
 backups/
 scripts/t6/salidas/
+
+# Archivos de Oracle y trazas
+*.ora
+*.dbf
+*.ctl
+*.arc
+*.bkp
+*.trc
+*.prf

@@ -362,5 +362,14 @@ Evidencias:
 - docs/bitacora/lab7/evidencia/incidentes/20261211T104306Z_INC-609_verificar.txt
 
 ## Parte H · Reflexión
+
 1. De todo el laboratorio, ¿qué cambio dio más mejora por menos riesgo? Justifícalo con tus números.
+
+El caso que considero más interesante es el C17. Se ha tenido que sustituir NUMBER por VARCHAR2 en el parámetro de búsqueda. Gracias a esto, se ha conseguido una mejora, pasando de 89,5 ms a 1,17 ms y de 5.260 a 95 lecturas lógicas por ejecución, sin necesidad de crear nuevos índices ni aumentar los recursos de la base de datos. Me ha parecido un caso de gran interés, ya que se basa en identificar el problema real y darle una solución sin realizar cambios innecesarios.
+
+Evidencia:
+- docs/bitacora/lab7/evidencia/casos/20261210T165508Z_C17_validar.txt
+
 2. Un caso no evaluable (sin ★) que hayas hecho y qué aprendiste de él (opcional, cuenta para la certificación).
+
+No realizado. Apartado opcional.

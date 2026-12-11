@@ -278,3 +278,15 @@ Evidencia:
 Se ha recibido asistencia para las consultas de diagnóstico, los scripts Python de actualización de los archivos Markdown y la redacción de las respuestas y la memoria complementaria.
 
 Las operaciones SQL, las verificaciones y la obtención de resultados se han ejecutado personalmente en el entorno del alumno E013.
+
+## Parte H · Verificación y cierre
+
+- Herramienta: ChatGPT.
+- Dónde se utilizó: verificación final y preparación de la entrega.
+- Propósito: interpretar los fallos del verificador, corregir el formato de una evidencia y revisar la documentación.
+- Código recibido: comandos Git, regeneración de la evidencia AWR mediante scripts/ops/cabecera.sh y scripts auxiliares Python.
+- Asistencia adicional: revisión lingüística de la reflexión personal redactada por el alumno.
+- Evidencias:
+  - docs/bitacora/lab7/evidencia/casos/C17_instantaneas_AWR_E013.txt
+  - docs/bitacora/lab7/evidencia/09-verificacion-final.txt
+  - docs/bitacora/lab7-respuestas.md
