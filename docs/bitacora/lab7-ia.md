@@ -4,18 +4,22 @@ He leído la política de uso de IA de la asignatura.
 
 ## Alcance de la asistencia
 
-- Seguimiento del guion del Laboratorio 7.
-- Consultas técnicas sobre Oracle y sus herramientas.
-- Adaptación de comandos al entorno macOS y Docker.
-- Interpretación de resultados y métricas de rendimiento.
-- Asistencia en la elaboración de código SQL y Python.
-- Apoyo en la organización y redacción de la documentación.
+Herramienta utilizada: ChatGPT.
 
-Las ejecuciones, la obtención de evidencias, las
-comprobaciones en Oracle y las operaciones de GitHub
-han sido realizadas personalmente por el alumno E013.
+La asistencia recibida durante el laboratorio comprende:
 
-Las siguientes entradas detallan la asistencia recibida.
+- Adaptación del guion al entorno macOS y Docker.
+- Orientación técnica sobre Oracle y sus herramientas.
+- Interpretación de planes, estadísticas y métricas.
+- Propuestas de comandos Bash, SQL y Python.
+- Diagnóstico y resolución de incidencias.
+- Generación de borradores y revisión de la documentación.
+
+Las ejecuciones de los comandos, las pruebas en Oracle,
+la recopilación de evidencias y las operaciones de Git
+han sido realizadas por el alumno E013 en su propio entorno.
+
+A continuación se documenta la asistencia recibida.
 
 ## Entrada 1
 
