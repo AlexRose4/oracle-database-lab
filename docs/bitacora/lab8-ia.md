@@ -34,4 +34,33 @@ He leído la política de uso de IA de la asignatura.
 
 - **Evidencia de ejecución:** docs/bitacora/lab8/evidencia/casos/20261218T155439Z_00_preparar.txt
 
+## Entrada 2
+
+- Herramienta: ChatGPT (OpenAI).
+
+- Prompt (consultas realizadas):
+
+  Solicité ayuda para interpretar los resultados de los casos obligatorios del Laboratorio 8, identificar bloqueos, consultar el estado de Oracle y resolver los incidentes personalizados. También consulté cómo corregir el procedimiento inválido `U8.L8_PAGAR` y ejecutar el verificador final.
+
+- Código recibido:
+
+  Comandos SQL y de terminal utilizados para consultar `V$SESSION`, finalizar una sesión bloqueadora, modificar una columna, recompilar un procedimiento y comprobar los incidentes.
+
+  Entre las órdenes utilizadas:
+
+  ```sql
+  ALTER SYSTEM KILL SESSION '226,19982' IMMEDIATE;
+  ALTER SESSION SET DDL_LOCK_TIMEOUT = 60;
+  ALTER TABLE u8.pago_pendiente MODIFY (estado VARCHAR2(15));
+  ALTER PROCEDURE u8.l8_pagar COMPILE;
+  ```
+
+- Dónde lo usé (parte, script o pregunta): Partes B, C y D. Diagnóstico de los casos, resolución de los incidentes INC-807 e INC-805 y verificación final.
+
+- Propósito (para qué lo necesitaba): Comprender los resultados de las pruebas, identificar las causas de los errores y comprobar que las soluciones se aplicaban correctamente.
+
+- Qué hace (con mis palabras): Las consultas permiten comprobar qué sesiones mantienen bloqueos y localizar los problemas de concurrencia. Los comandos de corrección liberan el bloqueo del incidente INC-807 y permiten modificar la tabla. También se recompiló un procedimiento inválido para superar la verificación final.
+
+- Evidencia de ejecución: `docs/bitacora/lab8/evidencia/incidentes/` y `docs/bitacora/lab8/evidencia/09-verificacion-final.txt`.
+
 
